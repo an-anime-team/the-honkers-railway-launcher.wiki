@@ -18,7 +18,7 @@ Flatpak has additional configuration options <a href="https://github.com/an-anim
 ### Using an AUR helper
 You can install the launcher like any other AUR package using `yay` or other preferred AUR helpers.
 ```
-yay -S the-honkers-railway-launcher
+yay -S the-honkers-railway-launcher-bin
 ```
 ### Without an AUR helper
 First you will have to clone the repository.
