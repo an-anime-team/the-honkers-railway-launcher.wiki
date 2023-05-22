@@ -23,7 +23,7 @@ yay -S the-honkers-railway-launcher-bin
 ### Without an AUR helper
 First you will have to clone the repository.
 ```
-git clone https://aur.archlinux.org/packages/the-honkers-railway-launcher-bin
+git clone https://aur.archlinux.org/the-honkers-railway-launcher-bin.git
 ```
 Then move in to the repository directory.
 ```
