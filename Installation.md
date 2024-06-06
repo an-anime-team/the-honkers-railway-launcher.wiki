@@ -65,7 +65,13 @@ Note: Any missing dependencies not included in the base Arch repositories using 
 First you will need to add the launcher repository by running the following.
 
 ```
-sudo zypper ar -n aatrepo -f https://download.opensuse.org/repositories/home:Maroxy:AAT-Apps/openSUSE_Tumbleweed/home:Maroxy:AAT-Apps.repo
+sudo zypper ar -f https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/openSUSE_Tumbleweed aatrepo
+```
+
+Or for slowroll:
+
+```
+sudo zypper ar -f https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/openSUSE_Slowroll aatrepo
 ```
 
 Then you can install the launcher with the following command:
