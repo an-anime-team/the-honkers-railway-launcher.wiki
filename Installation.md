@@ -17,7 +17,7 @@ flatpak remote-add --if-not-exists --user launcher.moe https://gol.launcher.moe/
 Then you would need to install the gnome platform:
 
 ```
-flatpak install org.gnome.Platform//45
+flatpak install org.gnome.Platform//47
 ```
 
 Lastly, you can install the launcher by running the following:
@@ -58,27 +58,7 @@ And build the package.
 makepkg -si
 ```
 
-Note: Any missing dependencies not included in the base Arch repositories using this method will have to be fetched and install from the AUR manually. 
-
-## <img src="https://opensuse.org/favicon.ico" width="23"> openSUSE Tumbleweed (RPM)
-
-First you will need to add the launcher repository by running the following.
-
-```
-sudo zypper ar -f https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/openSUSE_Tumbleweed aatrepo
-```
-
-Or for slowroll:
-
-```
-sudo zypper ar -f https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/openSUSE_Slowroll aatrepo
-```
-
-Then you can install the launcher with the following command:
-
-```
-sudo zypper install the-honkers-railway-launcher
-```
+Note: Any missing dependencies not included in the base Arch repositories using this method will have to be fetched and install from the AUR manually.
 
 ## <img src="https://gentoo.org/favicon.ico" width="23"> Gentoo Linux (Ebuild)
 
@@ -145,25 +125,40 @@ Then install the launcher by running:
 ```
 nixos-rebuild switch 
 ```
-
-Alternatively, you can install the launcher using <a href="https://github.com/nix-community/home-manager">home-manager</a> by adding the following to your `home.nix`.
-
+### Flakes
+Both the Cachix config and NixOS module are accessible via Flakes as well:
 ```nix
-let
-  aagl-gtk-on-nix = import (builtins.fetchTarball "https://github.com/ezKEa/aagl-gtk-on-nix/archive/main.tar.gz");
-in
 {
-  home.packages = [ aagl-gtk-on-nix.the-honkers-railway-launcher ];
+  inputs = {
+    # Other inputs
+    aagl.url = "github:ezKEa/aagl-gtk-on-nix";
+    # Or, if you follow Nixkgs release 25.05:
+    # aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-25.05";
+    aagl.inputs.nixpkgs.follows = "nixpkgs"; # Name of nixpkgs input you want to use
+  };
+
+  outputs = { self, nixpkgs, aagl, ... }: {
+    nixosConfigurations.your-host = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        # Your system modules
+        {
+          imports = [ aagl.nixosModules.default ];
+          nix.settings = aagl.nixConfig; # Set up Cachix
+          programs.anime-game-launcher.enable = true; # Adds launcher and /etc/hosts rules
+          programs.anime-games-launcher.enable = true;
+          programs.honkers-railway-launcher.enable = true;
+          programs.honkers-launcher.enable = true;
+          programs.wavey-launcher.enable = true;
+          programs.sleepy-launcher.enable = true;
+        }
+      ];
+    };
+  };
 }
 ```
 
 For installation through the `nix` package manager on other distributions refer to the instructions in <a href="https://github.com/ezKEa/aagl-gtk-on-nix">this repository</a>.
-
-## <img src="https://lutris.net/static/favicon.ico" width="23"> Lutris
-
-First you will need to install Lutris if not already installed simply <a href="https://lutris.net/downloads">follow the instructions on lutris.net</a>
-
-Then you can install the launcher by [clicking here](https://lutris.net/games/honkai-star-rail) and then click install on HRL Version.
 
 ## Any distribution (Executable)
 
